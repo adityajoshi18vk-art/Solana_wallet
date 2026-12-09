@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solana Wallet — Devnet</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile backdrop for drawer navigation -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 7h12l2-2H7L5 7z" />
+                <path d="M5 17h12l2-2H7l-2 2z" />
+                <path d="M19 12H7l-2-2h12l2 2z" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Solana Wallet</span>
+              <span class="brand-tag">Devnet Edition</span>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <button class="nav-item active" type="button" data-section="dashboard">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                <rect x="3" y="16" width="7" height="5" rx="1.5" />
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="wallets">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                <rect x="15" y="9" width="6" height="6" rx="1.5" />
+              </svg>
+              <span>My Wallets</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="tokens">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 8v8M9 10.5h6M9 13.5h6" />
+              </svg>
+              <span>Tokens</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="settings">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="edu-note">
+            <strong>Educational Build</strong>
+            <span>Encrypted locally in IndexedDB. Unlocked keys stay in memory only.</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="main-area">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="network-indicator" title="Connected to Solana Devnet">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Devnet</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="unlock-wallet-header-btn" type="button" hidden>
+              Unlock Wallet
+            </button>
+            <button class="btn btn-secondary" id="lock-wallet-btn" type="button" hidden>
+              Lock Wallet
+            </button>
+            <button class="btn btn-secondary" id="import-wallet-btn" type="button">
+              Import Wallet
+            </button>
+            <button class="btn btn-primary" id="create-wallet-btn" type="button">
+              Create Wallet
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Content Views -->
+        <main class="content">
+          <!-- VIEW 1: Dashboard -->
+          <section class="view-section active" id="view-dashboard" aria-labelledby="dashboard-heading">
+            <div class="section-header">
+              <div>
+                <h1 id="dashboard-heading">Overview</h1>
+                <p class="subtitle">Solana Devnet wallet dashboard</p>
+              </div>
+              <div class="block-actions">
+                <button
+                  class="btn btn-secondary btn-sm"
+                  id="refresh-balance-btn"
+                  type="button"
+                  hidden
+                >
+                  Refresh Balance
+                </button>
+                <span class="preview-pill" id="dashboard-mode-pill">No Wallet</span>
+              </div>
+            </div>
+
+            <!-- RPC Error Banner (shown only if a Devnet request fails) -->
+            <div class="error-banner" id="balance-error-banner" role="alert" hidden></div>
+
+            <!-- Active Account SOL Balance -->
+            <section class="card portfolio-card" aria-label="Active Account Balance">
+              <div class="portfolio-top">
+                <span class="card-label" id="portfolio-label">Active Account SOL Balance (Devnet)</span>
+                <div class="block-actions">
+                  <button class="btn btn-secondary btn-sm" id="send-token-btn" type="button">
+                    Send Token
+                  </button>
+                  <button class="btn btn-primary btn-sm" id="send-sol-btn" type="button">
+                    Send SOL
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-amount" id="total-portfolio-value">-- SOL</div>
+              <p class="muted" id="portfolio-subtitle">Create a wallet to get started</p>
+            </section>
+
+            <!-- SOL & USDC Balance Cards -->
+            <div class="grid-two">
+              <article class="card token-card">
+                <div class="token-card-header">
+                  <div class="token-identity">
+                    <div class="token-badge sol-badge" aria-hidden="true">SOL</div>
+                    <div>
+                      <h2 class="token-title">Solana</h2>
+                      <span class="muted">Native Asset</span>
+                    </div>
+                  </div>
+                  <span class="token-price muted" id="sol-price-text">Devnet</span>
+                </div>
+                <div class="token-balance-row">
+                  <span class="token-amount" id="sol-balance-value">-- SOL</span>
+                  <span class="muted" id="sol-balance-subtext">No active wallet</span>
+                </div>
+              </article>
+
+              <article class="card token-card">
+                <div class="token-card-header">
+                  <div class="token-identity">
+                    <div class="token-badge usdc-badge" aria-hidden="true">$</div>
+                    <div>
+                      <h2 class="token-title">USD Coin</h2>
+                      <span class="muted">SPL Token</span>
+                    </div>
+                  </div>
+                  <span class="token-price muted" id="usdc-price-text">Devnet</span>
+                </div>
+                <div class="token-balance-row">
+                  <span class="token-amount" id="usdc-balance-value">-- USDC</span>
+                  <span class="muted" id="usdc-balance-subtext">No active wallet</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- My Wallets Section -->
+            <section class="dashboard-block" aria-labelledby="wallets-preview-heading">
+              <div class="block-header">
+                <h2 id="wallets-preview-heading">My Wallets</h2>
+                <div class="block-actions">
+                  <button class="btn btn-secondary btn-sm" id="add-account-dashboard-btn" type="button">
+                    + Add Account
+                  </button>
+                  <button class="text-link" type="button" data-jump="wallets">View all</button>
+                </div>
+              </div>
+              <div class="wallets-grid" id="dashboard-wallets-grid"></div>
+            </section>
+
+            <!-- Recent Transactions Section -->
+            <section class="card dashboard-block" aria-labelledby="recent-tx-heading">
+              <div class="block-header">
+                <h2 id="recent-tx-heading">Recent Transactions</h2>
+                <span class="muted">Devnet</span>
+              </div>
+              <div class="tx-list" id="recent-tx-list"></div>
+            </section>
+          </section>
+
+          <!-- VIEW 2: My Wallets -->
+          <section class="view-section" id="view-wallets" aria-labelledby="wallets-heading">
+            <div class="section-header">
+              <div>
+                <h1 id="wallets-heading">My Wallets</h1>
+                <p class="subtitle">Accounts derived from your recovery phrase</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="add-account-view-btn" type="button">
+                + Add Account
+              </button>
+            </div>
+            <div class="wallets-grid" id="all-wallets-grid"></div>
+          </section>
+
+          <!-- VIEW 3: Tokens -->
+          <section class="view-section" id="view-tokens" aria-labelledby="tokens-heading">
+            <div class="section-header">
+              <div>
+                <h1 id="tokens-heading">Tokens</h1>
+                <p class="subtitle">SOL and SPL token balances on Devnet</p>
+              </div>
+              <span class="preview-pill" id="tokens-mode-pill">Devnet</span>
+            </div>
+            <div class="card">
+              <div class="token-table" id="tokens-list"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: Settings -->
+          <section class="view-section" id="view-settings" aria-labelledby="settings-heading">
+            <div class="section-header">
+              <div>
+                <h1 id="settings-heading">Settings</h1>
+                <p class="subtitle">Network and security configuration</p>
+              </div>
+            </div>
+            <div class="card settings-card">
+              <div class="setting-row">
+                <div>
+                  <h3>Active Network</h3>
+                  <p class="muted">Locked to Solana Devnet for educational testing.</p>
+                </div>
+                <span class="network-indicator">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Devnet
+                </span>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Key Storage</h3>
+                  <p class="muted">
+                    Recovery phrase is encrypted locally with PBKDF2-SHA256 and AES-256-GCM in IndexedDB.
+                    Unlocked keys remain in memory only.
+                  </p>
+                </div>
+                <span class="preview-pill">Encrypted Vault</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create Wallet Modal (Step 1: Password -> Step 2: 12-Word Recovery Phrase) -->
+    <div
+      class="modal-overlay"
+      id="create-wallet-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="create-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h2 id="create-modal-title">Create New Wallet</h2>
+          <button
+            class="icon-close"
+            id="create-modal-close-btn"
+            type="button"
+            aria-label="Close create wallet modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Step 1: Create Local Password -->
+        <form class="import-form" id="create-password-form">
+          <div class="info-banner" role="note">
+            Create a strong local password (at least 10 characters) to encrypt your recovery phrase
+            with AES-256-GCM in your browser. Never reuse a password from another site.
+          </div>
+
+          <div class="security-warning" id="create-overwrite-warning" role="alert" hidden>
+            <strong>Existing Wallet Found:</strong>
+            Creating a new wallet will replace the encrypted wallet currently stored in this browser.
+            <label class="confirm-checkbox" style="margin-top: 0.5rem;">
+              <input type="checkbox" id="create-overwrite-checkbox" />
+              <span>I understand and want to overwrite the existing wallet.</span>
+            </label>
+          </div>
+
+          <label class="form-label" for="create-password-input">Create Password</label>
+          <input
+            class="text-input"
+            id="create-password-input"
+            type="password"
+            minlength="10"
+            autocomplete="new-password"
+            placeholder="Minimum 10 characters..."
+            required
+          />
+
+          <label class="form-label" for="create-confirm-password-input">Confirm Password</label>
+          <input
+            class="text-input"
+            id="create-confirm-password-input"
+            type="password"
+            minlength="10"
+            autocomplete="new-password"
+            placeholder="Re-enter your password..."
+            required
+          />
+
+          <p class="input-error" id="create-password-error" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="create-password-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="create-password-submit-btn" type="submit">
+              Create &amp; Encrypt Wallet
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 2: Display & Confirm 12-Word Recovery Phrase -->
+        <div class="import-form" id="create-step-mnemonic" hidden>
+          <div class="security-warning" role="alert">
+            <strong>Keep this phrase secret:</strong>
+            Anyone with this 12-word recovery phrase can control your wallet and all funds in it.
+            Your phrase has been encrypted locally with your password, but you must back it up offline now.
+          </div>
+
+          <div class="mnemonic-grid" id="mnemonic-grid" aria-label="12-word recovery phrase"></div>
+
+          <label class="confirm-checkbox">
+            <input type="checkbox" id="mnemonic-saved-checkbox" />
+            <span>I have written down and safely saved my 12-word recovery phrase.</span>
+          </label>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="create-modal-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="create-modal-confirm-btn" type="button" disabled>
+              Confirm &amp; Continue
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Wallet Modal (Step 1: Recovery Phrase -> Step 2: Create Password) -->
+    <div
+      class="modal-overlay"
+      id="import-wallet-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="import-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h2 id="import-modal-title">Import Wallet</h2>
+          <button
+            class="icon-close"
+            id="import-modal-close-btn"
+            type="button"
+            aria-label="Close import wallet modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="security-warning" role="alert">
+          <strong>Educational Devnet Wallet:</strong>
+          Never enter a recovery phrase holding real Mainnet funds. Your imported phrase will be
+          encrypted locally with a password in IndexedDB.
+        </div>
+
+        <!-- Step 1: Enter & Validate 12-Word Phrase -->
+        <form class="import-form" id="import-wallet-form">
+          <label class="form-label" for="import-mnemonic-input">
+            12-Word Recovery Phrase
+          </label>
+          <textarea
+            class="mnemonic-textarea"
+            id="import-mnemonic-input"
+            rows="3"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Enter your 12 recovery words separated by spaces..."
+            required
+          ></textarea>
+
+          <div class="security-warning" id="import-overwrite-warning" role="alert" hidden>
+            <strong>Existing Wallet Found:</strong>
+            Importing a phrase will replace the encrypted wallet currently stored in this browser.
+            <label class="confirm-checkbox" style="margin-top: 0.5rem;">
+              <input type="checkbox" id="import-overwrite-checkbox" />
+              <span>I understand and want to overwrite the existing wallet.</span>
+            </label>
+          </div>
+
+          <p class="input-error" id="import-error-text" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="import-modal-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="import-phrase-next-btn" type="submit">
+              Continue
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 2: Set Local Password for Imported Phrase -->
+        <form class="import-form" id="import-password-form" hidden>
+          <div class="info-banner" role="note">
+            Create a local password (minimum 10 characters) to encrypt your imported recovery phrase.
+          </div>
+
+          <label class="form-label" for="import-password-input">Create Password</label>
+          <input
+            class="text-input"
+            id="import-password-input"
+            type="password"
+            minlength="10"
+            autocomplete="new-password"
+            placeholder="Minimum 10 characters..."
+            required
+          />
+
+          <label class="form-label" for="import-confirm-password-input">Confirm Password</label>
+          <input
+            class="text-input"
+            id="import-confirm-password-input"
+            type="password"
+            minlength="10"
+            autocomplete="new-password"
+            placeholder="Re-enter your password..."
+            required
+          />
+
+          <p class="input-error" id="import-password-error" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="import-password-back-btn" type="button">Back</button>
+            <button class="btn btn-primary" id="import-password-submit-btn" type="submit">
+              Encrypt &amp; Import Wallet
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Unlock Wallet Modal (Shown when an encrypted wallet exists in IndexedDB) -->
+    <div
+      class="modal-overlay"
+      id="unlock-wallet-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="unlock-modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="unlock-modal-title">Unlock Wallet</h2>
+          <button
+            class="icon-close"
+            id="unlock-modal-close-btn"
+            type="button"
+            aria-label="Close unlock wallet modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="info-banner" role="note">
+          An encrypted wallet is saved in this browser. Enter your local password to decrypt it into
+          session memory.
+        </div>
+
+        <form class="import-form" id="unlock-wallet-form">
+          <label class="form-label" for="unlock-password-input">Wallet Password</label>
+          <input
+            class="text-input"
+            id="unlock-password-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your wallet password..."
+            required
+          />
+
+          <p class="input-error" id="unlock-error-text" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="unlock-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="unlock-submit-btn" type="submit">
+              Unlock Wallet
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Send SOL Modal (Form -> Confirmation Review -> Result) -->
+    <div
+      class="modal-overlay"
+      id="send-sol-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="send-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h2 id="send-modal-title">Send SOL (Devnet)</h2>
+          <button
+            class="icon-close"
+            id="send-modal-close-btn"
+            type="button"
+            aria-label="Close send SOL modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Step 1: Transfer Form -->
+        <form class="import-form" id="send-sol-form">
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">Sending from</span>
+              <strong id="send-from-account">--</strong>
+            </div>
+          </div>
+
+          <label class="form-label" for="send-recipient-input">Recipient Solana Address</label>
+          <input
+            class="text-input"
+            id="send-recipient-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter Base58 Solana public address..."
+            required
+          />
+
+          <label class="form-label" for="send-amount-input">Amount (SOL)</label>
+          <input
+            class="text-input"
+            id="send-amount-input"
+            type="number"
+            step="any"
+            min="0.000000001"
+            placeholder="0.01"
+            required
+          />
+
+          <p class="input-error" id="send-form-error" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="send-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="send-review-btn" type="submit">
+              Review Transfer
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 2: Explicit Confirmation Review -->
+        <div class="import-form" id="send-step-confirm" hidden>
+          <div class="security-warning" role="note">
+            Please verify the recipient address and transfer amount below before signing locally.
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">From</span>
+              <span class="mono-wrap" id="confirm-from">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Recipient</span>
+              <span class="mono-wrap" id="confirm-recipient">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Amount</span>
+              <strong id="confirm-amount">--</strong>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Estimated Fee</span>
+              <span id="confirm-fee">--</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total (with fee)</span>
+              <strong id="confirm-total">--</strong>
+            </div>
+          </div>
+
+          <p class="muted" id="send-loading-text" hidden>
+            Signing locally and waiting for Devnet confirmation...
+          </p>
+          <div class="error-banner" id="send-confirm-error" role="alert" hidden></div>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="send-back-btn" type="button">Back</button>
+            <button class="btn btn-primary" id="send-confirm-btn" type="button">
+              Confirm &amp; Send
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmed Result & Solana Explorer Link -->
+        <div class="import-form" id="send-step-success" hidden>
+          <div class="success-banner" role="status">
+            <strong>Transfer Confirmed:</strong> Your transaction has been confirmed on Solana Devnet.
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">Transaction Signature</span>
+              <span class="mono-wrap" id="send-tx-signature">--</span>
+            </div>
+          </div>
+
+          <div class="modal-footer modal-footer-between">
+            <a
+              class="btn btn-secondary link-btn"
+              id="send-explorer-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on Solana Explorer
+            </a>
+            <button class="btn btn-primary" id="send-done-btn" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Send SPL Token Modal (Form -> Explicit Confirmation Review -> Result) -->
+    <div
+      class="modal-overlay"
+      id="send-token-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="send-token-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h2 id="send-token-modal-title">Send SPL Token (Devnet)</h2>
+          <button
+            class="icon-close"
+            id="send-token-modal-close-btn"
+            type="button"
+            aria-label="Close send token modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Step 1: SPL Token Transfer Form -->
+        <form class="import-form" id="send-token-form">
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">Sending from</span>
+              <strong id="send-token-from-account">--</strong>
+            </div>
+          </div>
+
+          <div class="info-banner" id="send-token-availability-msg" role="status" hidden></div>
+
+          <label class="form-label" for="send-token-select">Select SPL Token</label>
+          <select class="text-input" id="send-token-select" required></select>
+          <p class="muted" id="send-token-selected-info"></p>
+
+          <label class="form-label" for="send-token-recipient-input">Recipient Solana Address</label>
+          <input
+            class="text-input"
+            id="send-token-recipient-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter Base58 Solana public address..."
+            required
+          />
+
+          <label class="form-label" for="send-token-amount-input">Amount</label>
+          <input
+            class="text-input"
+            id="send-token-amount-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="0.00"
+            required
+          />
+
+          <p class="input-error" id="send-token-form-error" role="alert" hidden></p>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="send-token-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="send-token-review-btn" type="submit">
+              Review Transfer
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 2: Explicit Confirmation Review -->
+        <div class="import-form" id="send-token-step-confirm" hidden>
+          <div class="security-warning" role="note">
+            Please verify the token mint address, recipient address, and fees below before signing locally.
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">From</span>
+              <span class="mono-wrap" id="token-confirm-from">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Token</span>
+              <span class="mono-wrap" id="token-confirm-token">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Recipient</span>
+              <span class="mono-wrap" id="token-confirm-recipient">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Amount</span>
+              <strong id="token-confirm-amount">--</strong>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Associated Token Account</span>
+              <span class="mono-wrap" id="token-confirm-ata">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Estimated Network Fee</span>
+              <span id="token-confirm-fee">--</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total SOL Cost (Fee + Rent)</span>
+              <strong id="token-confirm-total-sol">--</strong>
+            </div>
+          </div>
+
+          <p class="muted" id="send-token-loading-text" hidden>
+            Signing locally and waiting for Devnet confirmation...
+          </p>
+          <div class="error-banner" id="send-token-confirm-error" role="alert" hidden></div>
+
+          <div class="modal-footer modal-footer-between">
+            <button class="btn btn-secondary" id="send-token-back-btn" type="button">Back</button>
+            <button class="btn btn-primary" id="send-token-confirm-btn" type="button">
+              Confirm &amp; Send
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmed Result & Solana Explorer Link -->
+        <div class="import-form" id="send-token-step-success" hidden>
+          <div class="success-banner" role="status">
+            <strong>Token Transfer Confirmed:</strong> Your SPL token transfer has been confirmed on Solana Devnet.
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="muted">Transaction Signature</span>
+              <span class="mono-wrap" id="send-token-tx-signature">--</span>
+            </div>
+          </div>
+
+          <div class="modal-footer modal-footer-between">
+            <a
+              class="btn btn-secondary link-btn"
+              id="send-token-explorer-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on Solana Explorer
+            </a>
+            <button class="btn btn-primary" id="send-token-done-btn" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
